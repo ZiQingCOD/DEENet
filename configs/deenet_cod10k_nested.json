@@ -1,0 +1,77 @@
+{
+  "model": {
+    "pretrained": true,
+    "res2net_weights": "",
+    "input_size": [352, 352],
+    "edge": {
+      "stage_low": "layer2",
+      "stage_high": "layer4",
+      "mid_ch_low": 64,
+      "mid_ch_high": 256,
+      "out_ch": 32,
+      "num_heads": 4,
+      "pool_ratio": 4,
+      "use_dwconv": true
+    },
+    "semantic": {
+      "out_ch": 64,
+      "align": "h8",
+      "paper_channels": [56, 160, 1792],
+      "frozen_stages": 0
+    },
+    "git": {
+      "groups": 5,
+      "wg_init": "xavier",
+      "gradient_norm": true,
+      "gate_mode": "mul",
+      "gate_value": 0.5,
+      "use_gradient_channel": true
+    },
+    "decoder": {"mid_ch": 64}
+  },
+  "data": {
+    "root": "/path/to/COD10K_package",
+    "train_root": "/path/to/COD10K_package/COD10K",
+    "extra_train_sets": [],
+    "test": {
+      "cam": {
+        "root": "/path/to/COD10K_package/COD10K/Test/CAMO",
+        "split": "Test"
+      },
+      "cod10k": {
+        "root": "/path/to/COD10K_package/COD10K/Test/COD10K",
+        "split": "Test"
+      },
+      "chameleon": {
+        "root": "/path/to/COD10K_package/COD10K/Test/CHAMELEON",
+        "split": "Test"
+      },
+      "nc4k": {
+        "root": "/path/to/COD10K_package/COD10K/Test/NC4K",
+        "split": "Test"
+      }
+    },
+    "validation": {},
+    "validation_from_train": {
+      "fraction": 0.1,
+      "seed": 42,
+      "batch_size": 6,
+      "num_workers": 4
+    }
+  },
+  "train": {
+    "epochs": 100,
+    "batch_size": 12,
+    "lr": 0.0001,
+    "min_lr": 0.00001,
+    "weight_decay": 0.0,
+    "num_workers": 8,
+    "eval_every": 5,
+    "warmup_epochs": 0,
+    "backbone_lr_ratio": 1.0,
+    "edge_loss_weight": 1.0,
+    "use_gated_mask": true,
+    "amp": true,
+    "input_size": 352
+  }
+}

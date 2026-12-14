@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper."
+title: "Gradient-guided edge-semantic fusion network for camouflaged object detection"
+abstract: >-
+  PyTorch reference implementation of a dual-branch camouflaged object
+  detection network that uses edge gradients as a spatial gate inside semantic
+  feature fusion.
+authors:
+  - family-names: Li
+    given-names: Chuang
+  - family-names: Shi
+    given-names: Dongju
+  - family-names: Han
+    given-names: Chunyu
+    email: hanchunyu@mdjmu.edu.cn
+year: 2026
+version: 1.4.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/ZiQingCOD/DEENet"
+url: "https://github.com/ZiQingCOD/DEENet"
+keywords:
+  - camouflaged object detection
+  - edge guidance
+  - gradient gating
+  - feature fusion
+  - computer vision
+  - PyTorch
